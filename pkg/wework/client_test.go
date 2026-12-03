@@ -19,14 +19,14 @@ func TestGetQuoteParameters(t *testing.T) {
 		},
 	}
 
-	// Test case for Bangkok - falls back to UUID when no inventoryUuid
-	bangkokWorkspace := &Workspace{
+	// Workspace without an inventoryUuid falls back to UUID
+	noInventoryWorkspace := &Workspace{
 		UUID:          "c61971d2-624d-11e9-a390-0e1e2abc3cd0",
 		InventoryUUID: "", // No inventory UUID
 		Location: Location{
 			AccountType: 0,
 		},
-		Reservable: nil, // No "reservable" object in the response
+		Reservable: nil,
 	}
 
 	// Test case for Tokyo - based on actual dump showing inventoryUuid is used
@@ -48,7 +48,7 @@ func TestGetQuoteParameters(t *testing.T) {
 		expectError    bool
 	}{
 		{
-			name:      "Munich - Uses inventoryUuid",
+			name:      "Munich - Uses inventoryUuid not KubeId",
 			workspace: munichWorkspace,
 			expectedParams: QuoteParameters{
 				LocationType: 2,
@@ -57,8 +57,8 @@ func TestGetQuoteParameters(t *testing.T) {
 			expectError: false,
 		},
 		{
-			name:      "Bangkok - Falls back to UUID",
-			workspace: bangkokWorkspace,
+			name:      "Falls back to UUID without inventoryUuid",
+			workspace: noInventoryWorkspace,
 			expectedParams: QuoteParameters{
 				LocationType: 0,
 				SpaceID:      "c61971d2-624d-11e9-a390-0e1e2abc3cd0",

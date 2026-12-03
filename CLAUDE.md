@@ -95,7 +95,7 @@ The booking system requires a two-step process with specific field mappings and 
 - `WeWorkUUID`: User UUID extracted from JWT
 
 ### Critical Field Mappings
-- `SpaceID`: Must use `space.Reservable.KubeId` (a numeric string like "131834")
+- `SpaceID`: Uses `space.InventoryUUID` (falls back to `space.UUID`), same as the quote; `KubeId` is rejected with "Select Valid Space"
 - `WeWorkSpaceID`: Uses `space.UUID`
 - `LocationType`: Must be `2` for desk bookings
 - `ApplicationType`: "WorkplaceOne"
