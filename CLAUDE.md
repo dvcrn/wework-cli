@@ -97,7 +97,7 @@ The booking system requires a two-step process with specific field mappings and 
 ### Critical Field Mappings
 - `SpaceID`: Uses `space.InventoryUUID` (falls back to `space.UUID`), same as the quote; `KubeId` is rejected with "Select Valid Space"
 - `WeWorkSpaceID`: Uses `space.UUID`
-- `LocationType`: Must be `2` for desk bookings
+- `LocationType`: The location's `accountType` (`2` for most locations, `4` for Japan)
 - `ApplicationType`: "WorkplaceOne"
 - `PlatformType`: "iOS_APP"
 
